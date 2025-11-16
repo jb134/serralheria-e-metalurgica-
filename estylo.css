@@ -1,0 +1,6 @@
+@media (max-width: 768px) {
+    /* ... Estilos que SÓ aplicam quando a tela tem 768px ou menos ... */
+    .servico-item, .info-bloco {
+        width: 100%; /* Em telas pequenas, ocupa a largura total */
+    }
+}

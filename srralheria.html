@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB Serralheria - E Metalúrgica em Aparecida de Goiânia</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --cor-primaria: #222831; 
+            --cor-secundaria: #FF4500; 
+            --cor-fundo: #EEEEEE;
+            --cor-texto: #333;
+            --cor-clara: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background-color: var(--cor-fundo);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 2.2em;
+            color: var(--cor-primaria);
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--cor-secundaria);
+            display: inline-block;
+            padding-bottom: 5px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        header {
+            background-color: var(--cor-primaria);
+            color: var(--cor-clara);
+            padding: 15px 0;
+            position: sticky; 
+            top: 0;
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.8em;
+            color: var(--cor-secundaria);
+            font-weight: 900;
+        }
+
+        nav a {
+            color: var(--cor-clara);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--cor-secundaria);
+        }
+
+        #hero {
+            background: url('caminho/para/sua/melhor/foto.jpg') no-repeat center center/cover;
+            color: var(--cor-clara);
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        #hero .container {
+            z-index: 1;
+        }
+
+        #hero h2 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        #hero p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--cor-secundaria);
+            color: var(--cor-clara);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #e04000;
+            transform: translateY(-2px);
+        }
+        
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .galeria img, .galeria iframe {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s;
+        }
+        
+        .galeria img:hover {
+            transform: scale(1.03);
+        }
+
+        .servicos-lista {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .servico-item {
+            width: 30%;
+            margin-bottom: 30px;
+            padding: 30px 15px;
+            background: var(--cor-clara);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .servico-item i {
+            font-size: 3.5em;
+            color: var(--cor-secundaria);
+            margin-bottom: 15px;
+        }
+        
+        .servico-item h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: var(--cor-primaria);
+        }
+
+        #contato-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap; 
+        }
+
+        .info-bloco {
+            width: 48%;
+            margin-bottom: 30px;
+            background: var(--cor-clara);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-bloco iframe {
+            width: 100%;
+            height: 350px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366; 
+            color: var(--cor-clara);
+            border-radius: 50%;
+            text-align: center;
+            font-size: 32px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            background-color: var(--cor-primaria);
+            color: var(--cor-clara);
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .social-icons a {
+            color: var(--cor-clara);
+            font-size: 2em;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: var(--cor-secundaria);
+        }
+        
+        @media (max-width: 900px) {
+            #hero h2 {
+                font-size: 3em;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                margin-top: 15px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            #hero {
+                height: 50vh;
+            }
+            #hero h2 {
+                font-size: 2.5em;
+            }
+            .servico-item, .info-bloco {
+                width: 100%; 
+            }
+            .info-bloco:nth-child(1) {
+                margin-bottom: 20px;
+            }
+            #contato-info {
+                flex-direction: column;
+            }
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            #hero h2 {
+                font-size: 2em;
+            }
+            .cta-button {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+            nav a {
+                font-size: 0.9em;
+            }
+            h3 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+    </head>
+<body>
+
+    <a href="https://wa.me/5562985412296?text=ola%20me%20chamo%3A%0Agostaria%20de%20fazer%20um%20or%C3%A7amento%20com%20voce" class="whatsapp-float" target="_blank" title="Fale Conosco pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <header>
+        <div class="container">
+            <h1>JB Serralheria</h1>
+            <nav>
+                <a href="#hero">Início</a>
+                <a href="#portfolio">Portfólio</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <h2>JB Serralheria e Metalúrgica em Aparecida de Goiânia</h2>
+            <p>Mais de 10 anos de experiência transformando ferro e aço em soluções seguras e elegantes.</p>
+            <a href="https://wa.me/5562985412296?text=ola%20me%20chamo%3A%0Agostaria%20de%20fazer%20um%20or%C3%A7amento%20com%20voce" class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> Peça seu Orçamento Agora!
+            </a>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h3>Portfólio de Projetos</h3>
+            <div class="galeria">
+               <img src="IMG_20250110_141001.jpg" alt="Portão Automático Moderno">
+                <img src="galpao1.jpg" alt="Corrimão de Inox Sob Medida">
+                <img src="IMG_20250314_160700.jpg" alt="Estrutura Metálica para Mezanino">
+                
+                <iframe 
+                    src="2024-12-10-211610160.mp4"
+                    frameborder="0" 
+                    allowfullscreen
+                    title="Vídeo de Instalação de Serralheria">
+                </iframe>
+
+                <img src="galpao2.jpg" alt="Grades de Segurança Reforçadas">
+                <img src="galpao3.jpg" alt="Esquadrias de Alumínio">
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos">
+        <div class="container">
+            <h3>Nossos Serviços Principais</h3>
+            <div class="servicos-lista">
+                <div class="servico-item">
+                    <i class="fas fa-door-closed"></i>
+                    <h4>Portões e Automatização</h4>
+                    <p>Portões deslizantes, basculantes e pivotantes, com motorização robusta e garantia.</p>
+                </div>
+                <div class="servico-item">
+                    <i class="fas fa-hand-holding"></i>
+                    <h4>Grades e Corrimões</h4>
+                    <p>Segurança para janelas e escadas, com foco em design e durabilidade do material.</p>
+                </div>
+                <div class="servico-item">
+                    <i class="fas fa-hammer"></i>
+                    <h4>Estruturas Metálicas</h4>
+                    <p>Construção de coberturas, galpões e mezaninos com agilidade e precisão técnica.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato">
+        <div class="container">
+            <h3>Localização e Contato</h3>
+            <div id="contato-info">
+                <div class="info-bloco">
+                    <h4>Entre em Contato</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> **Endereço:** Rua Juracy Teixeira de Paula, Qd 18 Lt 2, Bairro Hilda, Aparecida de Goiânia - GO, CEP 74935-640</p>
+                    <p><i class="fab fa-whatsapp"></i> **WhatsApp (Principal):** (62) 98541-2296</p> 
+                    <p><i class="fab fa-whatsapp"></i> **WhatsApp (Opção 2):** (62) 99320-7542</p>
+                    <p><i class="fab fa-instagram"></i> **Instagram:** <a href="https://www.instagram.com/serralheirojb/" target="_blank">@serralheirojb</a></p>
+                    <p><i class="fas fa-clock"></i> **Horário:** Seg. a Sex. das 8h às 18h</p>
+
+                    <br>
+                    <h4>Solicite um Orçamento Rápido</h4>
+                    <p style="margin-bottom: 15px;">Para solicitar um orçamento detalhado, **clique no botão abaixo**. Ele abrirá seu programa de e-mail com o assunto pronto. Lembre-se de incluir seu **nome** e a **descrição do projeto** no corpo do e-mail.</p>
+                    
+                    <a href="mailto:jb668443@gmail.com?subject=Solicitacao%20de%20Orcamento%20pelo%20Site" class="cta-button" style="width: 100%;">
+                        <i class="fas fa-envelope"></i> Enviar Orçamento por E-mail
+                    </a>
+
+                </div>
+
+                <div class="info-bloco">
+                    <h4>Nossa Localização</h4>
+                    <iframe 
+                        src="https://maps.google.com/maps?width=100%25&height=600&hl=pt-BR&q=Rua%20Juracy%20Teixeira%20de%20Paula,%20Qd%2018%20Lt%202,%20Bairro%20Hilda,%20Aparecida%20de%20Goi%C3%A2nia%20-%20GO,%2074935640&t=&z=16&ie=UTF8&iwloc=B&output=embed" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 JB Serralheria. Todos os direitos reservados.</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/serralheirojb/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=100082688744161&sk=about_overview" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.youtube.com/@JbSerralheria-u6d3q" target="_blank" title="Canal YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.8em;">Site de Alta Performance e Responsivo.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
